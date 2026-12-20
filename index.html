@@ -1,0 +1,294 @@
+<!doctype html>
+<html
+  lang="fa"
+  dir="rtl"
+>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta
+      name="theme-color"
+      content="#101a2b"
+    />
+    <meta
+      name="description"
+      content="فال حافظ با حال‌وهوای شب یلدا"
+    />
+    <title>فال حافظ | شب یلدا</title>
+    <style>
+      @font-face {
+        font-family: "Amiri Local";
+        src: url("./src/assets/fonts/Amiri-Regular.ttf");
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Amiri Local";
+        src: url("./src/assets/fonts/Amiri-Bold.ttf");
+        font-style: normal;
+        font-weight: 700;
+        font-display: swap;
+      }
+
+      :root {
+        color-scheme: dark;
+        --gold: #f4c66e;
+        --gold-light: #ffe4a8;
+        --wine: #8e0715;
+        --wine-dark: #58030c;
+        --cream: #f4e3c9;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: #101a2b;
+        font-family: "Amiri Local", Georgia, serif;
+      }
+
+      body {
+        min-height: 100svh;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        overflow-x: hidden;
+      }
+
+      .poster {
+        width: min(100%, 430px);
+        aspect-ratio: 1024 / 1792;
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        background: #101a2b
+          url("./src/assets/images/yalda-hafez-background.png") center top /
+          100% 100% no-repeat;
+        box-shadow: 0 0 50px #0008;
+      }
+
+      /* کنترل‌ها HTML واقعی هستند و روی طرح تصویر قرار گرفته‌اند. */
+      .name-form {
+        position: absolute;
+        top: 42.25%;
+        left: 14.1%;
+        width: 71.8%;
+        height: 7.55%;
+        margin: 0;
+      }
+
+      .name-input {
+        width: 100%;
+        height: 100%;
+        border: 2px solid #d59a3d;
+        border-radius: 22px;
+        outline: none;
+        padding: 0 18px 2px 58px;
+        background: linear-gradient(180deg, #fff1dc 0%, #ead1b1 100%);
+        box-shadow:
+          inset 0 0 0 2px #fff0d4,
+          inset 0 -4px 8px #9a603633,
+          0 4px 12px #0006;
+        color: #68462e;
+        font:
+          700 clamp(17px, 5vw, 23px)/1.2 "Amiri Local",
+          serif;
+        text-align: center;
+        direction: rtl;
+      }
+
+      .name-input::placeholder {
+        color: #785b45;
+        opacity: 1;
+      }
+
+      .name-input:focus {
+        border-color: #ffe0a0;
+        box-shadow:
+          0 0 0 3px #f4c66e55,
+          inset 0 0 0 2px #fff0d4;
+      }
+
+      .submit-button {
+        position: absolute;
+        top: 52.25%;
+        left: 18.1%;
+        width: 63.8%;
+        height: 7.8%;
+        border: 2px solid #f0b84f;
+        border-radius: 30px;
+        padding: 0 12px 4px;
+        color: #ffe4a8;
+        background: linear-gradient(
+          180deg,
+          #c51b25 0%,
+          #a30c18 42%,
+          #73030e 100%
+        );
+        box-shadow:
+          inset 0 2px 0 #ffd987,
+          inset 0 -3px 0 #4e0208,
+          0 5px 12px #0008,
+          0 0 0 2px #6b270e;
+        font:
+          700 clamp(19px, 5.4vw, 26px)/1 "Amiri Local",
+          serif;
+        text-shadow: 0 2px 2px #4b0008;
+        cursor: pointer;
+        transition:
+          transform 0.16s ease,
+          filter 0.16s ease;
+      }
+
+      .submit-button::before,
+      .submit-button::after {
+        content: "❧";
+        position: absolute;
+        top: 50%;
+        color: #e7ae4c;
+        font:
+          26px/1 Georgia,
+          serif;
+        transform: translateY(-50%);
+        text-shadow: 0 1px 2px #4b1700;
+        pointer-events: none;
+      }
+      .submit-button::before {
+        right: -17px;
+      }
+      .submit-button::after {
+        left: -17px;
+        transform: translateY(-50%) scaleX(-1);
+      }
+
+      .submit-button:hover {
+        filter: brightness(1.09);
+      }
+      .submit-button:active {
+        transform: translateY(2px) scale(0.99);
+      }
+      .submit-button:focus-visible {
+        outline: 3px solid #fff0bd;
+        outline-offset: 5px;
+      }
+
+      .message {
+        position: absolute;
+        top: 61.2%;
+        left: 12%;
+        width: 76%;
+        margin: 0;
+        padding: 7px 12px;
+        border: 1px solid #e4b85e;
+        border-radius: 12px;
+        background: #111827ef;
+        color: #ffe6b7;
+        text-align: center;
+        font:
+          400 16px/1.5 "Amiri Local",
+          serif;
+        opacity: 0;
+        transform: translateY(6px);
+        transition:
+          opacity 0.2s ease,
+          transform 0.2s ease;
+        pointer-events: none;
+      }
+      .message.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (min-width: 600px) {
+        body {
+          align-items: center;
+          padding: 24px 0;
+        }
+        .poster {
+          border-radius: 5px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          transition: none !important;
+        }
+      }
+
+      @media (max-width: 599px) {
+        html,
+        body {
+          width: 100%;
+          height: 100%;
+          overflow: hidden;
+        }
+
+        .poster {
+          width: 100vw;
+          height: 100svh;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main
+      class="poster"
+      aria-label="صفحه اصلی فال حافظ با تم شب یلدا"
+    >
+      <form
+        class="name-form"
+        id="fortune-form"
+        autocomplete="on"
+      >
+        <label
+          for="visitor-name"
+          hidden
+          >نام خود را وارد کنید</label
+        >
+        <input
+          class="name-input"
+          id="visitor-name"
+          name="name"
+          type="text"
+          maxlength="35"
+          placeholder="نام خود را وارد کنید..."
+          autocomplete="given-name"
+          required
+        />
+      </form>
+
+      <button
+        class="submit-button"
+        type="submit"
+        form="fortune-form"
+      >
+        دریافت فال حافظ
+      </button>
+
+      <p
+        class="message"
+        id="message"
+        role="status"
+        aria-live="polite"
+      ></p>
+      <button
+        id="play-audio"
+        hidden
+      >
+        پخش صدای فال
+      </button>
+    </main>
+
+    <script src="./src/js/main.js"></script>
+  </body>
+</html>
