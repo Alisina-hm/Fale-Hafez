@@ -180,6 +180,72 @@
         outline-offset: 5px;
       }
 
+      #play-audio {
+        position: absolute;
+        top: 61.5%;
+        left: 23%;
+        width: 54%;
+        height: 6.5%;
+
+        border: 2px solid #e8b653;
+        border-radius: 24px;
+
+        background: linear-gradient(
+          180deg,
+          #253d50 0%,
+          #15283b 50%,
+          #0c1928 100%
+        );
+
+        color: #ffe4a8;
+
+        font:
+          700 clamp(17px, 4.8vw, 22px)/1 "Amiri Local",
+          serif;
+
+        box-shadow:
+          inset 0 2px 0 #ffffff35,
+          inset 0 -3px 0 #050d16,
+          0 4px 12px #0008,
+          0 0 0 2px #6b270e;
+
+        cursor: pointer;
+
+        transition:
+          transform 0.2s ease,
+          filter 0.2s ease,
+          opacity 0.2s ease;
+      }
+
+      #play-audio:not([hidden]) {
+        animation: audioAppear 0.35s ease both;
+      }
+
+      #play-audio:hover {
+        filter: brightness(1.2);
+      }
+
+      #play-audio:active {
+        transform: scale(0.96);
+      }
+
+      #play-audio:focus-visible {
+        outline: 3px solid #fff0bd;
+        outline-offset: 4px;
+      }
+
+      @keyframes audioAppear {
+        from {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
       .message {
         position: absolute;
         top: 61.2%;
@@ -238,6 +304,69 @@
           height: 100svh;
         }
       }
+
+      .equalizer {
+        position: absolute;
+        top: 69%;
+        left: 50%;
+        transform: translateX(-50%);
+
+        height: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+      }
+
+      .equalizer span {
+        width: 3px;
+        height: 5px;
+        border-radius: 5px;
+
+        background: linear-gradient(to top, #9b101c, #f4c66e);
+
+        box-shadow: 0 0 5px #f4c66e66;
+
+        transition: height 0.08s linear;
+      }
+
+      .equalizer span:nth-child(1) {
+        animation-delay: 0.1s;
+      }
+      .equalizer span:nth-child(2) {
+        animation-delay: 0.3s;
+      }
+      .equalizer span:nth-child(3) {
+        animation-delay: 0.5s;
+      }
+      .equalizer span:nth-child(4) {
+        animation-delay: 0.2s;
+      }
+      .equalizer span:nth-child(5) {
+        animation-delay: 0.4s;
+      }
+      .equalizer span:nth-child(6) {
+        animation-delay: 0.15s;
+      }
+      .equalizer span:nth-child(7) {
+        animation-delay: 0.35s;
+      }
+      .equalizer span:nth-child(8) {
+        animation-delay: 0.55s;
+      }
+      .equalizer span:nth-child(9) {
+        animation-delay: 0.25s;
+      }
+
+      @keyframes equalize {
+        from {
+          height: 5px;
+        }
+
+        to {
+          height: 27px;
+        }
+      }
     </style>
   </head>
   <body>
@@ -287,6 +416,25 @@
       >
         پخش صدای فال
       </button>
+
+      <div
+        class="equalizer"
+        id="equalizer"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
     </main>
 
     <script src="./src/js/main.js"></script>
